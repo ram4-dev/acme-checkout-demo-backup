@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acme Checkout — Factory demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="logo">Acme Shop</div>
+        <span class="badge">Factory demo</span>
+      </header>
+
+      <main class="card">
+        <h1>Checkout</h1>
+        <p class="subtitle">Apply a coupon and review your total before paying.</p>
+
+        <label class="field">
+          <span>Cart subtotal (USD)</span>
+          <input id="basePrice" type="number" min="0" step="0.01" value="100" />
+        </label>
+
+        <fieldset class="coupons">
+          <legend>Coupon</legend>
+          <label class="coupon-option">
+            <input type="radio" name="coupon" value="0" />
+            <span>None</span>
+          </label>
+          <label class="coupon-option">
+            <input type="radio" name="coupon" value="20" checked />
+            <span>SAVE20 — 20% off</span>
+          </label>
+          <label class="coupon-option">
+            <input type="radio" name="coupon" value="50" />
+            <span>HALF — 50% off</span>
+          </label>
+        </fieldset>
+
+        <div class="total-box">
+          <span>Total due</span>
+          <strong id="totalDisplay">$120.00</strong>
+        </div>
+
+        <p id="warning" class="warning" hidden>
+          The total went up after applying a discount. That should not happen.
+        </p>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="payBtn" disabled>
+            Pay (demo only)
+          </button>
+          <button type="button" class="btn secondary" id="reportBtn">
+            Report to Factory
+          </button>
+        </div>
+
+        <p id="reportStatus" class="status" hidden></p>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
